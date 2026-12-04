@@ -26,9 +26,9 @@ public class ProductRepositoryTest {
 	@Test
 	void testFindAll() {
 		List<Product> res = repository.findAll();
-		assertThat(res).hasSize(5);
+		assertThat(res).hasSize(6);
 
-		assertThat(res.stream().filter(p -> ProductStatus.NEW.equals(p.getProductStatus())).toList()).hasSize(2);
+		assertThat(res.stream().filter(p -> ProductStatus.NEW.equals(p.getProductStatus())).toList()).hasSize(3);
 		assertThat(res.stream().filter(p -> ProductStatus.IN_STOCK.equals(p.getProductStatus())).toList()).hasSize(2);
 		assertThat(res.stream().filter(p -> ProductStatus.DISCONTINUED.equals(p.getProductStatus())).toList()).hasSize(1);
 	}

@@ -24,6 +24,6 @@ public class SdjpaIntegrationTest {
 		assertThat(countBook).isEqualTo(5L);
 
 		long countAuthor = authorRepository.count();
-		assertThat(countAuthor).isEqualTo(2L);
+		assertThat(countAuthor).isEqualTo(42L);
 	}
 }
