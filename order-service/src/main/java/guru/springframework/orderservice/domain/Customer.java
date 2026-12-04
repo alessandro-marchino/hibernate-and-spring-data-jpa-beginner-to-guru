@@ -3,13 +3,14 @@ package guru.springframework.orderservice.domain;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.hibernate.validator.constraints.Length;
-
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -28,12 +29,15 @@ import lombok.experimental.SuperBuilder;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = true)
 public class Customer extends BaseEntity {
 
-	@Length(max = 50)
+	@Size(max = 50)
 	private String customerName;
 	@Valid
+	@Embedded
 	private Address address;
-	@Length(max = 20)
+	@Size(max = 20)
 	private String phone;
+	@Size(max = 255)
+	@Email
 	private String email;
 	@Version
 	private Integer version;
