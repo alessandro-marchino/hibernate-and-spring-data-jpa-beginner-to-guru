@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>guru.springframework</groupId>
-	<artifactId>jpa-inheritance</artifactId>
+	<artifactId>sdjpa-inheritance</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>jpa-inheritance</name>
 	<description/>
