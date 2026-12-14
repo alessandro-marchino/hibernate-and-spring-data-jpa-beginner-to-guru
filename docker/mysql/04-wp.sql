@@ -1,0 +1,11 @@
+DROP DATABASE IF EXISTS wp;
+DROP USER IF EXISTS 'wpadmin'@'%';
+DROP USER IF EXISTS 'wpuser'@'%';
+
+CREATE DATABASE IF NOT EXISTS wp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'wpadmin'@'%' IDENTIFIED BY 'password';
+CREATE USER 'wpuser'@'%' IDENTIFIED BY 'password';
+
+GRANT ALL PRIVILEGES ON wp.* TO 'wpadmin'@'%';
+
+GRANT SELECT, INSERT, UPDATE, DELETE, SHOW VIEW ON wp.* TO 'wpuser'@'%';
