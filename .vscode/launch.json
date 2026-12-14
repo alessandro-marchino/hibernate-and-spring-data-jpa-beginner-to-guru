@@ -19,6 +19,16 @@
             "projectName": "order-service",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-SdjpaWpApplication<guru.springframework-sdjpa-wp>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "guru.springframework.sdjpawp.SdjpaWpApplication",
+            "projectName": "guru.springframework-sdjpa-wp",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }
