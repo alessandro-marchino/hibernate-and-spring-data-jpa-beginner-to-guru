@@ -2,6 +2,7 @@ package guru.springframework.sdjpawp.domain;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -37,6 +38,6 @@ public class User {
 	private String activationKey;
 	@Column(name = "user_status")
 	private Integer status;
-	@Column(name = "display_name")
+	@Basic(optional = false)
 	private String displayName;
 }
