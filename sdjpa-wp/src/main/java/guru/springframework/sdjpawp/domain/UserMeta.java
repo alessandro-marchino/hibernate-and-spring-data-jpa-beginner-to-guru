@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
 import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -24,7 +25,9 @@ public class UserMeta {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "umeta_id")
 	private Long id;
-	private Long userId;
+	@ManyToOne
+	private User user;
+	// private Long userId;
 	@Size(max = 255)
 	@Column(length = 255)
 	private String metaKey;

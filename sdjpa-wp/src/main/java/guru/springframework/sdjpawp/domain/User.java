@@ -1,6 +1,7 @@
 package guru.springframework.sdjpawp.domain;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 import org.hibernate.validator.constraints.URL;
 
@@ -11,6 +12,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Index;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
@@ -58,4 +61,8 @@ public class User {
 	@Basic(optional = false)
 	@Size(max = 250)
 	private String displayName;
+
+	@OneToMany
+	@JoinColumn(name = "user_id")
+	private Set<UserMeta> userMetas;
 }
