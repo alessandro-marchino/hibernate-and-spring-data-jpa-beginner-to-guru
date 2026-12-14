@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: sdjpa-credit-card
+
+  datasource:
+    username: paymentuser
+    password: password
+    url: jdbc:mysql://localhost:3306/payment?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+  jpa:
+    open-in-view: false
+    properties:
+      '[hibernate.dialect]': org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: validate
+    defer-datasource-initialization: false
+  flyway:
+    user: paymentadmin
+    password: password
