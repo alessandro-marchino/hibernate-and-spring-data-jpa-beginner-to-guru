@@ -2,6 +2,8 @@ package guru.springframework.sdjpawp.domain;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.validator.constraints.URL;
+
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,6 +11,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -23,21 +27,30 @@ public class User {
 	@Column(name = "ID")
 	private Long id;
 	@Column(name = "user_login")
+	@Size(max = 60)
 	private String login;
 	@Column(name = "user_pass")
+	@Size(max = 255)
 	private String password;
 	@Column(name = "user_nicename")
+	@Size(max = 50)
 	private String nicename;
 	@Column(name = "user_email")
+	@Size(max = 100)
+	@Email
 	private String email;
 	@Column(name = "user_url")
+	@Size(max = 100)
+	@URL
 	private String url;
 	@Column(name = "user_registered")
 	private LocalDateTime registered;
 	@Column(name = "user_activation_key")
+	@Size(max = 255)
 	private String activationKey;
 	@Column(name = "user_status")
 	private Integer status;
 	@Basic(optional = false)
+	@Size(max = 250)
 	private String displayName;
 }
