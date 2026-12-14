@@ -22,7 +22,9 @@ public class UserMeta {
 	private Long id;
 	private Long userId;
 	@Size(max = 255)
+	@Column(length = 255)
 	private String metaKey;
 	@Lob
+	@Column(columnDefinition = "longtext")
 	private String metaValue;
 }

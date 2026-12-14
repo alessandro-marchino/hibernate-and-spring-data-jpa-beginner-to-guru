@@ -26,26 +26,26 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "ID")
 	private Long id;
-	@Column(name = "user_login")
+	@Column(name = "user_login", length = 60)
 	@Size(max = 60)
 	private String login;
-	@Column(name = "user_pass")
+	@Column(name = "user_pass", length = 255)
 	@Size(max = 255)
 	private String password;
-	@Column(name = "user_nicename")
+	@Column(name = "user_nicename", length = 50)
 	@Size(max = 50)
 	private String nicename;
-	@Column(name = "user_email")
+	@Column(name = "user_email", length = 100)
 	@Size(max = 100)
 	@Email
 	private String email;
-	@Column(name = "user_url")
+	@Column(name = "user_url", length = 100)
 	@Size(max = 100)
 	@URL
 	private String url;
 	@Column(name = "user_registered")
 	private LocalDateTime registered;
-	@Column(name = "user_activation_key")
+	@Column(name = "user_activation_key", length = 255)
 	@Size(max = 255)
 	private String activationKey;
 	@Column(name = "user_status")
