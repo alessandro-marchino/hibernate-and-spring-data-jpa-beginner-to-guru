@@ -10,6 +10,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
@@ -19,7 +20,11 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "wp_users")
+@Table(name = "wp_users", indexes = {
+	@Index(columnList = "user_login", name = "user_login_key"),
+	@Index(columnList = "user_nicename", name = "user_nicename"),
+	@Index(columnList = "user_email", name = "user_email"),
+})
 public class User {
 
 	@Id

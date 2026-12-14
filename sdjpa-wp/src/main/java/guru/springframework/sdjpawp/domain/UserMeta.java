@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
@@ -14,7 +15,10 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "wp_usermeta")
+@Table(name = "wp_usermeta", indexes = {
+	@Index(columnList = "user_id", name = "user_id"),
+	@Index(columnList = "meta_key", name = "meta_key")
+})
 public class UserMeta {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
