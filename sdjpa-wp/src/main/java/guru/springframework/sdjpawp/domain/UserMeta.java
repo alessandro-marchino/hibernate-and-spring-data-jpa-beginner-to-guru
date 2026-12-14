@@ -27,7 +27,6 @@ public class UserMeta {
 	private Long id;
 	@ManyToOne
 	private User user;
-	// private Long userId;
 	@Size(max = 255)
 	@Column(length = 255)
 	private String metaKey;

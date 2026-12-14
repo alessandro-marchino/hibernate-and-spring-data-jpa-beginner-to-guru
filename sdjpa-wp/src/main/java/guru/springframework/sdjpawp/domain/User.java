@@ -65,4 +65,14 @@ public class User {
 	@OneToMany
 	@JoinColumn(name = "user_id")
 	private Set<UserMeta> userMetas;
+
+	@OneToMany
+	@JoinColumn(name = "user_id")
+	private Set<Comment> comments;
+
+	@OneToMany(mappedBy = "owner")
+	private Set<Link> links;
+
+	@OneToMany(mappedBy = "author")
+	private Set<Post> posts;
 }
