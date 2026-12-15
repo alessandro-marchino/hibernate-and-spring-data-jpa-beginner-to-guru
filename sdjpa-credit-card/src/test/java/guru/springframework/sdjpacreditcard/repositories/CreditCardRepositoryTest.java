@@ -40,6 +40,7 @@ public class CreditCardRepositoryTest {
 
 		Map<String, Object> dbRow = jdbcTemplate.queryForMap("SELECT * FROM credit_card WHERE id = :id", new MapSqlParameterSource("id", savedCC.getId()));
 		String dbCardValue = (String) dbRow.get("credit_card_number");
+		log.info("CC on DB: {}", encrypted);
 		assertThat(dbCardValue).isEqualTo(encrypted);
 
 		CreditCard fetchedCC = repository.findById(savedCC.getId()).get();
