@@ -1,10 +1,15 @@
 package guru.springframework.sdjpamultidb.config;
 
+import javax.sql.DataSource;
+
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+
+import com.zaxxer.hikari.HikariDataSource;
 
 @Configuration
 public class PanDatabaseConfiguration {
@@ -14,5 +19,13 @@ public class PanDatabaseConfiguration {
 	@ConfigurationProperties("spring.pan.datasource")
 	DataSourceProperties panDataSourceProperties() {
 		return new DataSourceProperties();
+	}
+
+	@Bean
+	@Primary
+	DataSource panDataSource(@Qualifier("panDataSourceProperties") DataSourceProperties panDataSourceProperties) {
+		return panDataSourceProperties.initializeDataSourceBuilder()
+			.type(HikariDataSource.class)
+			.build();
 	}
 }
