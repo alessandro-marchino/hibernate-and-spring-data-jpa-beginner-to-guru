@@ -2,6 +2,7 @@ package guru.springframework.sdjpacreditcard.domain;
 
 import guru.springframework.sdjpacreditcard.interceptor.EncryptedString;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -20,6 +21,7 @@ import lombok.extern.slf4j.Slf4j;
 @NoArgsConstructor
 @AllArgsConstructor
 @Slf4j
+@EntityListeners(CreditCardJPACallback.class)
 public class CreditCard {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
