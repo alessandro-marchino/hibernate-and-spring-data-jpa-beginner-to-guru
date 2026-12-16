@@ -1,12 +1,10 @@
 package guru.springframework.sdjpacreditcard.domain;
 
-import guru.springframework.sdjpacreditcard.interceptor.EncryptedString;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -21,18 +19,19 @@ import lombok.extern.slf4j.Slf4j;
 @NoArgsConstructor
 @AllArgsConstructor
 @Slf4j
-@EntityListeners(CreditCardJPACallback.class)
+// @EntityListeners(CreditCardJPACallback.class)
 public class CreditCard {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	@EncryptedString
+	// @EncryptedString
+	@Convert(converter = CreditCardConverter.class)
 	private String creditCardNumber;
 	private String cvv;
 	private String expirationDate;
 
-	@PrePersist
-	public void prePersistCallback() {
-		log.info("JPA PrePersist callback was called");
-	}
+	// @PrePersist
+	// public void prePersistCallback() {
+	// 	log.info("JPA PrePersist callback was called");
+	// }
 }
