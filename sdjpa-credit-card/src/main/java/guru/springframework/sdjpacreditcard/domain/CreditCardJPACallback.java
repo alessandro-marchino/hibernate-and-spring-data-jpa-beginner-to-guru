@@ -1,5 +1,7 @@
 package guru.springframework.sdjpacreditcard.domain;
 
+import guru.springframework.sdjpacreditcard.config.SpringContextHelper;
+import guru.springframework.sdjpacreditcard.services.EncryptionService;
 import jakarta.persistence.PostLoad;
 import jakarta.persistence.PostPersist;
 import jakarta.persistence.PostUpdate;
@@ -14,6 +16,7 @@ public class CreditCardJPACallback {
 	@PreUpdate
 	public void beforeInsertOrUpdate(CreditCard creditCard) {
 		log.info("Before insert/update was called");
+		creditCard.setCreditCardNumber(getEncryptionService().encrypt(creditCard.getCreditCardNumber()));
 	}
 
 	@PostPersist
@@ -21,5 +24,10 @@ public class CreditCardJPACallback {
 	@PostUpdate
 	public void postLoad(CreditCard creditCard) {
 		log.info("PostLoad was called");
+		creditCard.setCreditCardNumber(getEncryptionService().decrypt(creditCard.getCreditCardNumber()));
+	}
+
+	private EncryptionService getEncryptionService() {
+		return SpringContextHelper.getApplicationContext().getBean(EncryptionService.class);
 	}
 }
