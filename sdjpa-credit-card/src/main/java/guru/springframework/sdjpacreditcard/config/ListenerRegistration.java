@@ -7,14 +7,13 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
-import org.springframework.stereotype.Component;
 
 import guru.springframework.sdjpacreditcard.listeners.PostLoadListener;
 import guru.springframework.sdjpacreditcard.listeners.PreInsertListener;
 import guru.springframework.sdjpacreditcard.listeners.PreUpdateListener;
 import lombok.RequiredArgsConstructor;
 
-@Component
+// @Component
 @RequiredArgsConstructor
 public class ListenerRegistration implements BeanPostProcessor {
 	private final PostLoadListener postLoadListener;
