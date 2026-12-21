@@ -8,7 +8,9 @@ import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
 import org.springframework.boot.jpa.EntityManagerFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
+import org.springframework.transaction.PlatformTransactionManager;
 
 import com.zaxxer.hikari.HikariDataSource;
 
@@ -31,11 +33,16 @@ public class CardHolderDatabaseConfiguration {
 	}
 
 	@Bean
-	LocalContainerEntityManagerFactoryBean cardHolderEntityManagerFactory(@Qualifier("cardHolderDataSource") DataSource cardDataSource, EntityManagerFactoryBuilder builder) {
+	LocalContainerEntityManagerFactoryBean cardHolderEntityManagerFactory(@Qualifier("cardHolderDataSource") DataSource cardHolderDataSource, EntityManagerFactoryBuilder builder) {
 		return builder
-			.dataSource(cardDataSource)
+			.dataSource(cardHolderDataSource)
 			.packages(CreditCardHolder.class)
 			.persistenceUnit("cardholder")
 			.build();
+	}
+
+	@Bean
+	PlatformTransactionManager cardHolderTransactionManager(@Qualifier("cardHolderEntityManagerFactory") LocalContainerEntityManagerFactoryBean cardHolderEntityManagerFactory) {
+		return new JpaTransactionManager(cardHolderEntityManagerFactory.getObject());
 	}
 }
