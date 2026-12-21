@@ -1,5 +1,7 @@
 package guru.springframework.sdjpamultidb.config;
 
+import java.util.Map;
+
 import javax.sql.DataSource;
 
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -43,6 +45,7 @@ public class CardDatabaseConfiguration {
 			.dataSource(cardDataSource)
 			.packages(CreditCard.class)
 			.persistenceUnit("card")
+			.properties(Map.ofEntries(Map.entry("hibernate.hbm2ddl.auto", "validate")))
 			.build();
 	}
 
