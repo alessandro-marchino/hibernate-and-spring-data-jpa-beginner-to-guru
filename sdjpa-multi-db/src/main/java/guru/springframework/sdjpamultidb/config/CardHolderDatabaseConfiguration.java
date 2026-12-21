@@ -30,6 +30,7 @@ public class CardHolderDatabaseConfiguration {
 	}
 
 	@Bean
+	@ConfigurationProperties("spring.cardholder.datasource.hikari")
 	DataSource cardHolderDataSource(@Qualifier("cardHolderDataSourceProperties") DataSourceProperties cardHolderDataSourceProperties) {
 		return cardHolderDataSourceProperties.initializeDataSourceBuilder()
 			.type(HikariDataSource.class)

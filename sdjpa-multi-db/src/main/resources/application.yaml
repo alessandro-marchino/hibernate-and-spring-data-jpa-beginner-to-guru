@@ -7,6 +7,8 @@ spring:
       username: carduser
       password: password
       url: jdbc:mysql://localhost:3306/card?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+      hikari:
+        pool-name: HikariPool-Card
     flyway:
       url: jdbc:mysql://localhost:3306/card?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
       username: cardadmin
@@ -16,6 +18,8 @@ spring:
       username: cardholderuser
       password: password
       url: jdbc:mysql://localhost:3306/cardholder?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+      hikari:
+        pool-name: HikariPool-CardHolder
     flyway:
       url: jdbc:mysql://localhost:3306/cardholder?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
       username: cardholderadmin
@@ -25,6 +29,8 @@ spring:
       username: panuser
       password: password
       url: jdbc:mysql://localhost:3306/pan?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+      hikari:
+        pool-name: HikariPool-Pan
     flyway:
       url: jdbc:mysql://localhost:3306/pan?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
       username: panadmin
