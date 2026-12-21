@@ -8,6 +8,7 @@ import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
 import org.springframework.boot.jpa.EntityManagerFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -17,6 +18,9 @@ import com.zaxxer.hikari.HikariDataSource;
 import guru.springframework.sdjpamultidb.domain.creditcard.CreditCard;
 
 @Configuration
+@EnableJpaRepositories(basePackages = "guru.springframework.sdjpamultidb.repositories.creditcard",
+	entityManagerFactoryRef = "cardEntityManagerFactory",
+	transactionManagerRef = "cardTransactionManager")
 public class CardDatabaseConfiguration {
 
 	@Bean

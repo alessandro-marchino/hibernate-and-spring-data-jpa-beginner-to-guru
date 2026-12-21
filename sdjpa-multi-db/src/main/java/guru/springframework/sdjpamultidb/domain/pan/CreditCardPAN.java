@@ -2,6 +2,7 @@ package guru.springframework.sdjpamultidb.domain.pan;
 
 import guru.springframework.sdjpamultidb.domain.CreditCardConverter;
 import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -16,6 +17,7 @@ import lombok.Setter;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
 public class CreditCardPAN {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
