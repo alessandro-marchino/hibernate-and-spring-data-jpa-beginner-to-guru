@@ -5,10 +5,14 @@ import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
+import org.springframework.boot.jpa.EntityManagerFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 
 import com.zaxxer.hikari.HikariDataSource;
+
+import guru.springframework.sdjpamultidb.domain.cardholder.CreditCardHolder;
 
 @Configuration
 public class CardHolderDatabaseConfiguration {
@@ -23,6 +27,15 @@ public class CardHolderDatabaseConfiguration {
 	DataSource cardHolderDataSource(@Qualifier("cardHolderDataSourceProperties") DataSourceProperties cardHolderDataSourceProperties) {
 		return cardHolderDataSourceProperties.initializeDataSourceBuilder()
 			.type(HikariDataSource.class)
+			.build();
+	}
+
+	@Bean
+	LocalContainerEntityManagerFactoryBean cardHolderEntityManagerFactory(@Qualifier("cardHolderDataSource") DataSource cardDataSource, EntityManagerFactoryBuilder builder) {
+		return builder
+			.dataSource(cardDataSource)
+			.packages(CreditCardHolder.class)
+			.persistenceUnit("cardholder")
 			.build();
 	}
 }

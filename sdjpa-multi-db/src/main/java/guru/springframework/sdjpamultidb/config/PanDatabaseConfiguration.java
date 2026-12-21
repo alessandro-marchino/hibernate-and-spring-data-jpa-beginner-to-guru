@@ -5,11 +5,15 @@ import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
+import org.springframework.boot.jpa.EntityManagerFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 
 import com.zaxxer.hikari.HikariDataSource;
+
+import guru.springframework.sdjpamultidb.domain.pan.CreditCardPAN;
 
 @Configuration
 public class PanDatabaseConfiguration {
@@ -26,6 +30,16 @@ public class PanDatabaseConfiguration {
 	DataSource panDataSource(@Qualifier("panDataSourceProperties") DataSourceProperties panDataSourceProperties) {
 		return panDataSourceProperties.initializeDataSourceBuilder()
 			.type(HikariDataSource.class)
+			.build();
+	}
+
+	@Bean
+	@Primary
+	LocalContainerEntityManagerFactoryBean panEntityManagerFactory(@Qualifier("panDataSource") DataSource cardDataSource, EntityManagerFactoryBuilder builder) {
+		return builder
+			.dataSource(cardDataSource)
+			.packages(CreditCardPAN.class)
+			.persistenceUnit("pan")
 			.build();
 	}
 }
