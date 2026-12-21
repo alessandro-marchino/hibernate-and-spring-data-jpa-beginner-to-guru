@@ -30,21 +30,21 @@ public class FlywayConfiguration {
 	Flyway flywayCard(@Qualifier("cardFlywayDatasourceProps") DataSourceProperties cardFlywayDatasourceProps) {
 		return Flyway.configure()
 			.dataSource(cardFlywayDatasourceProps.getUrl(), cardFlywayDatasourceProps.getUsername(), cardFlywayDatasourceProps.getPassword())
-			.locations("classpath:/db/migrations/card")
+			.locations("classpath:/db/migration/card")
 			.load();
 	}
 	@Bean(initMethod = "migrate")
 	Flyway flywayCardHolder(@Qualifier("cardHolderFlywayDatasourceProps") DataSourceProperties cardHolderFlywayDatasourceProps) {
 		return Flyway.configure()
 			.dataSource(cardHolderFlywayDatasourceProps.getUrl(), cardHolderFlywayDatasourceProps.getUsername(), cardHolderFlywayDatasourceProps.getPassword())
-			.locations("classpath:/db/migrations/cardholder")
+			.locations("classpath:/db/migration/cardholder")
 			.load();
 	}
 	@Bean(initMethod = "migrate")
 	Flyway flywayPan(@Qualifier("panFlywayDatasourceProps") DataSourceProperties panFlywayDatasourceProps) {
 		return Flyway.configure()
 			.dataSource(panFlywayDatasourceProps.getUrl(), panFlywayDatasourceProps.getUsername(), panFlywayDatasourceProps.getPassword())
-			.locations("classpath:/db/migrations/pan")
+			.locations("classpath:/db/migration/pan")
 			.load();
 	}
 }

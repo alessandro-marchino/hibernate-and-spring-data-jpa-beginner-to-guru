@@ -9,7 +9,7 @@ spring:
       url: jdbc:mysql://localhost:3306/card?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
     flyway:
       url: jdbc:mysql://localhost:3306/card?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
-      user: cardadmin
+      username: cardadmin
       password: password
   cardholder:
     datasource:
@@ -18,7 +18,7 @@ spring:
       url: jdbc:mysql://localhost:3306/cardholder?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
     flyway:
       url: jdbc:mysql://localhost:3306/cardholder?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
-      user: cardholderadmin
+      username: cardholderadmin
       password: password
   pan:
     datasource:
@@ -27,7 +27,7 @@ spring:
       url: jdbc:mysql://localhost:3306/pan?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
     flyway:
       url: jdbc:mysql://localhost:3306/pan?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
-      user: panadmin
+      username: panadmin
       password: password
 
   jpa:
@@ -41,5 +41,3 @@ spring:
     defer-datasource-initialization: false
   flyway:
     enabled: false
-  #   user: paymentadmin
-  #   password: password
