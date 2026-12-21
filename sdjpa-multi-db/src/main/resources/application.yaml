@@ -7,16 +7,28 @@ spring:
       username: carduser
       password: password
       url: jdbc:mysql://localhost:3306/card?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+    flyway:
+      url: jdbc:mysql://localhost:3306/card?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+      user: cardadmin
+      password: password
   cardholder:
     datasource:
       username: cardholderuser
       password: password
       url: jdbc:mysql://localhost:3306/cardholder?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+    flyway:
+      url: jdbc:mysql://localhost:3306/cardholder?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+      user: cardholderadmin
+      password: password
   pan:
     datasource:
       username: panuser
       password: password
       url: jdbc:mysql://localhost:3306/pan?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+    flyway:
+      url: jdbc:mysql://localhost:3306/pan?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Europe/Rome
+      user: panadmin
+      password: password
 
   jpa:
     open-in-view: false
