@@ -4,6 +4,7 @@ import java.util.Map;
 
 import javax.sql.DataSource;
 
+import org.hibernate.boot.model.naming.PhysicalNamingStrategySnakeCaseImpl;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
@@ -49,7 +50,10 @@ public class PanDatabaseConfiguration {
 			.dataSource(panDataSource)
 			.packages(CreditCardPAN.class)
 			.persistenceUnit("pan")
-			.properties(Map.ofEntries(Map.entry("hibernate.hbm2ddl.auto", "validate")))
+			.properties(Map.ofEntries(
+				Map.entry("hibernate.hbm2ddl.auto", "validate"),
+				Map.entry("hibernate.physical_naming_strategy", PhysicalNamingStrategySnakeCaseImpl.class.getName())
+			))
 			.build();
 	}
 
