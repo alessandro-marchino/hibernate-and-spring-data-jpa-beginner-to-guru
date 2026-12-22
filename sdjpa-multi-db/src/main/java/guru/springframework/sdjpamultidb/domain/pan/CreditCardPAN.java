@@ -26,4 +26,6 @@ public class CreditCardPAN {
 	private Long id;
 	@Convert(converter = CreditCardConverter.class)
 	private String creditCardNumber;
+
+	private Long creditCardId;
 }
