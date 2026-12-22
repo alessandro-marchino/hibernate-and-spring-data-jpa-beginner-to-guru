@@ -19,9 +19,18 @@ public class CreditCardServiceImpl implements CreditCardService {
 	private final CreditCardRepository creditCardRepository;
 
 	@Override
+	@Transactional
 	public CreditCard getCreditCardById(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+		CreditCard cc = creditCardRepository.findById(id).orElseThrow();
+		CreditCardHolder cch = creditCardHolderRepository.findByCreditCardId(id).orElseThrow();
+		CreditCardPAN ccp = creditCardPanRepository.findByCreditCardId(id).orElseThrow();
+
+		cc.setCreditCardNumber(ccp.getCreditCardNumber());
+		cc.setFirstName(cch.getFirstName());
+		cc.setLastName(cch.getLastName());
+		cc.setZipCode(cch.getZipCode());
+
+		return cc;
 	}
 
 	@Override
