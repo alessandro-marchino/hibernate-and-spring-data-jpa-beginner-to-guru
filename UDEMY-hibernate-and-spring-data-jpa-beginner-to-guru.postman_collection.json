@@ -7,7 +7,7 @@
   },
   "item": [
     {
-      "name": "/beers",
+      "name": "/beer",
       "item": [
         {
           "name": "/",
@@ -15,12 +15,153 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/beers",
+              "raw": "{{baseUrl}}/beer",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "beers"
+                "beer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "/search/findByUpc",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beer/search/findByUpc?upc=0631234200036",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beer",
+                "search",
+                "findByUpc"
+              ],
+              "query": [
+                {
+                  "key": "upc",
+                  "value": "0631234200036"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "/search/findAllByBeerStyle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beer/search/findAllByBeerStyle?beerStyle=LAGER&size=1&page=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beer",
+                "search",
+                "findAllByBeerStyle"
+              ],
+              "query": [
+                {
+                  "key": "beerStyle",
+                  "value": "LAGER"
+                },
+                {
+                  "key": "size",
+                  "value": "1"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "/",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"beerName\": \"TestBeer\",\r\n    \"beerStyle\": \"LAGER\",\r\n    \"upc\": \"1234657890\",\r\n    \"quantityOnHand\": 1000,\r\n    \"price\": 100.00\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/beer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "/:id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"beerName\": \"TestBeer-upd\",\r\n    \"beerStyle\": \"LAGER\",\r\n    \"upc\": \"1234657891\",\r\n    \"quantityOnHand\": 1001,\r\n    \"price\": 101.00\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/beer/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beer",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "570844c5-eb8b-46ce-a5b4-682543bdd6da"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beer/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beer",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "570844c5-eb8b-46ce-a5b4-682543bdd6da"
+                }
               ]
             }
           },
@@ -32,18 +173,52 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/beers/:id",
+              "raw": "{{baseUrl}}/beer/:id",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "beers",
+                "beer",
                 ":id"
               ],
               "variable": [
                 {
                   "key": "id",
-                  "value": "806e5edc-d8ef-4266-af2b-cc540fdd8046"
+                  "value": "570844c5-eb8b-46ce-a5b4-682543bdd6da"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "/profile",
+      "item": [
+        {
+          "name": ":endpoint",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/problem+json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/profile/:endpoint",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "profile",
+                ":endpoint"
+              ],
+              "variable": [
+                {
+                  "key": "endpoint",
+                  "value": "beer"
                 }
               ]
             }
