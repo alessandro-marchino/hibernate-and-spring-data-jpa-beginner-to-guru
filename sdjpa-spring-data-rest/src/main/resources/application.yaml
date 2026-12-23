@@ -1,0 +1,7 @@
+spring:
+  application.name: sdjpa-spring-data-rest
+  jpa.open-in-view: false
+
+logging:
+  level:
+    '[guru.springframework]': DEBUG
