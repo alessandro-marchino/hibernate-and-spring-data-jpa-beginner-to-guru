@@ -29,6 +29,16 @@
             "projectName": "guru.springframework-sdjpa-wp",
             "args": "",
             "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-SdjpaSpringDataRestApplication<guru.springframework-sdjpa-spring-data-rest>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "guru.springframework.sdjpaspringdatarest.SdjpaSpringDataRestApplication",
+            "projectName": "guru.springframework-sdjpa-spring-data-rest",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
         }
     ]
 }

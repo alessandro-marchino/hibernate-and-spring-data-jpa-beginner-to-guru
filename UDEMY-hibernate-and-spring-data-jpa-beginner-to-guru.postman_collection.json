@@ -1,0 +1,62 @@
+{
+  "info": {
+    "_postman_id": "c0e0c15c-e653-47dc-b395-18302e79a266",
+    "name": "UDEMY/hibernate-and-spring-data-jpa-beginner-to-guru",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "29911340"
+  },
+  "item": [
+    {
+      "name": "/beers",
+      "item": [
+        {
+          "name": "/",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/beers/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "beers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "806e5edc-d8ef-4266-af2b-cc540fdd8046"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}

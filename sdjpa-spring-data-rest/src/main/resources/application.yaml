@@ -1,6 +1,9 @@
 spring:
   application.name: sdjpa-spring-data-rest
   jpa.open-in-view: false
+  data:
+    rest:
+      base-path: /api/v1
 
 logging:
   level:

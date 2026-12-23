@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: ""
+
+localResources:
+  collections:
+    - ../UDEMY-hibernate-and-spring-data-jpa-beginner-to-guru.postman_collection.json
